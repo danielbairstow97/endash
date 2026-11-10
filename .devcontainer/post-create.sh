@@ -3,11 +3,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Named volumes are created root-owned; hand them to the dev user.
-sudo chown -R "$(id -u):$(id -g)" data "$HOME/.cache/uv" "$HOME/.local/share/pnpm" 2>/dev/null || true
+# Docker creates the parents of volume mount points (~/.cache, ~/.local, ...) as root.
+# Chown those parents too, not just the mount points, or tools can't write caches.
+sudo chown -R "$(id -u):$(id -g)" data "$HOME/.cache" "$HOME/.local"
 mkdir -p data/raw data/clean data/facts data/published
 
-# pnpm via corepack (version comes from package.json "packageManager").
+# Newer Node releases no longer bundle corepack, so install it first.
+export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+npm install -g corepack
 corepack enable 2>/dev/null || sudo env "PATH=$PATH" corepack enable
 pnpm config set store-dir "$HOME/.local/share/pnpm/store"
 

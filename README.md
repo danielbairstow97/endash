@@ -30,5 +30,3 @@ just --list
 | `datasets/`, `dashboards/`, `geography/` | config; templates only | next |
 | `.github/workflows/` | CI | empty (step 6) |
 
-Note: the devcontainer has not been built from this repo yet. Pinned tool versions in
-`.devcontainer/Dockerfile` (tippecanoe, pmtiles) are from memory; bump if the first build 404s.
