@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "dataset": "solar",
+  "geo": { "type": "state", "code": "QLD", "name": "Queensland" },
+  "period_granularity": "month",
+  "periods": ["2026-06", "2026-07"],
+  "metrics": {
+    "installs_total": { "values": [1, 2], "flags": [null, "made_up_flag"] }
+  }
+}

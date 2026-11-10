@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "data_version": "v2026-10-13",
+  "generated_at": "2026-10-13T02:00:00Z",
+  "pipeline_version": "fixture",
+  "base_path": "v2026-10-13/",
+  "geography": {
+    "vintage": "FIXTURE",
+    "hierarchy": "geo/hierarchy.json",
+    "search_index": "geo/search.json",
+    "boundaries": {
+      "postcode": {
+        "path": "geo/postcode.pmtiles",
+        "format": "pmtiles",
+        "layer": "postcode",
+        "id_property": "code"
+      },
+      "state": {
+        "path": "geo/state.pmtiles",
+        "format": "pmtiles",
+        "layer": "state",
+        "id_property": "code"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "id": "solar",
+      "title": "Rooftop solar installations (FIXTURE DATA)",
+      "cadence": "monthly",
+      "data_as_of": "2026-09-30",
+      "period_granularity": "month",
+      "geo_levels": ["postcode", "state"],
+      "metrics": [
+        {
+          "id": "installs_total",
+          "label": "Installations",
+          "unit": "installs",
+          "additive": true,
+          "decimals": 0
+        },
+        {
+          "id": "installs_per_100_households",
+          "label": "Installations per 100 households",
+          "unit": "per 100 households",
+          "additive": false,
+          "decimals": 1,
+          "derived_from": "installs_total"
+        }
+      ],
+      "periods": { "first": "2026-06", "last": "2026-09", "count": 4 },
+      "paths": { "slice": "data/solar/{geo_type}/{geo_code}.json" },
+      "attribution": { "text": "Fixture data, not real.", "licence": "CC0-1.0" }
+    }
+  ]
+}

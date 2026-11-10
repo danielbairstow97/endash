@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Host: aggressive global CSS</title>
+    <style>
+      * {
+        box-sizing: content-box !important;
+        color: red !important;
+        font-size: 40px !important;
+      }
+      p,
+      div,
+      strong {
+        margin: 40px !important;
+        padding: 40px !important;
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <energy-dashboard
+      src="/published/manifest.json"
+      dataset="solar"
+      geo="postcode:4000"
+      view="chart"
+    ></energy-dashboard>
+    <script src="/widget-dist/energy-dashboard.iife.js"></script>
+  </body>
+</html>

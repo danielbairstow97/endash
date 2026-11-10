@@ -1,0 +1,14 @@
+# Dashboard definition TEMPLATE (ignored by the loader because of the "_" prefix).
+# Compiled into registry/ by the pipeline; the widget reads it via the manifest.
+id: solar_overview
+title: Rooftop solar
+datasets: [example_dataset]
+default_metric: installs_per_100_households
+geo_levels: [state, place, postcode]
+views:
+  - type: map          # choropleth (true heatmaps need point data)
+  - type: chart        # historical
+  - type: timelapse
+  - type: table
+theming:
+  note: host overrides --ed-* CSS custom properties; see widget/src/theme/tokens.ts

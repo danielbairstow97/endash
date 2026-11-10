@@ -1,0 +1,82 @@
+{
+  "name": "energy-dashboard",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    // pnpm itself is activated by corepack in post-create, pinned by package.json "packageManager".
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts",
+      "pnpmVersion": "none",
+      "installYarnUsingApt": false
+    }
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "UV_LINK_MODE": "copy",
+    "PUBLISHED_DIR": "${containerWorkspaceFolder}/data/published"
+  },
+  "forwardPorts": [
+    5173,
+    8080,
+    8888
+  ],
+  "portsAttributes": {
+    "5173": {
+      "label": "widget dev server"
+    },
+    "8080": {
+      "label": "harness + published data (CORS, range requests)"
+    }
+  },
+  // Named volumes keep downloaded datasets and package caches across container rebuilds.
+  "mounts": [
+    "source=energy-dashboard-data,target=${containerWorkspaceFolder}/data,type=volume",
+    "source=energy-dashboard-uv-cache,target=/home/vscode/.cache/uv,type=volume",
+    "source=energy-dashboard-pnpm-store,target=/home/vscode/.local/share/pnpm,type=volume"
+  ],
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "ms-python.mypy-type-checker",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "runem.lit-plugin",
+        "redhat.vscode-yaml",
+        "ms-playwright.playwright",
+        "nefrob.vscode-just-syntax",
+        "dvirtz.parquet-viewer",
+        "mechatroner.rainbow-csv"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/pipeline/.venv/bin/python",
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": [
+          "pipeline/tests",
+          "tests/integration"
+        ],
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        },
+        "editor.formatOnSave": true,
+        "json.schemas": [
+          {
+            "fileMatch": [
+              "**/published/manifest.json"
+            ],
+            "url": "./contracts/manifest.schema.json"
+          },
+          {
+            "fileMatch": [
+              "**/published/*/data/*/*/*.json"
+            ],
+            "url": "./contracts/slice.schema.json"
+          }
+        ]
+      }
+    }
+  }
+}

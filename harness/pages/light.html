@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Host: plain light site</title>
+    <style>
+      body {
+        font-family: Georgia, serif;
+        max-width: 48rem;
+        margin: 2rem auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>A plain host site</h1>
+    <energy-dashboard
+      src="/published/manifest.json"
+      dataset="solar"
+      geo="postcode:4000"
+      view="chart"
+    ></energy-dashboard>
+    <script src="/widget-dist/energy-dashboard.iife.js"></script>
+  </body>
+</html>

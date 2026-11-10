@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Host: dark theme</title>
+    <style>
+      body {
+        background: #111827;
+        color: #f9fafb;
+        font-family: system-ui, sans-serif;
+        max-width: 48rem;
+        margin: 2rem auto;
+      }
+      /* The entire integration surface a host needs: */
+      energy-dashboard {
+        --ed-bg: #111827;
+        --ed-text: #f9fafb;
+        --ed-accent: #f59e0b;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>A dark host site</h1>
+    <energy-dashboard
+      src="/published/manifest.json"
+      dataset="solar"
+      geo="state:QLD"
+      view="chart"
+    ></energy-dashboard>
+    <script src="/widget-dist/energy-dashboard.iife.js"></script>
+  </body>
+</html>

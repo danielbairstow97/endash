@@ -1,0 +1,17 @@
+# local pipeline stages (raw/clean/facts/published) — large and reproducible
+data/*
+!data/.gitkeep
+
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+playwright-report/
+test-results/
+.env
+
+# generated from contracts/ by `just contracts-types`
+widget/src/data/generated/

@@ -1,0 +1,61 @@
+# Dataset descriptor TEMPLATE. Files starting with "_" are ignored by the loader.
+# Copy to datasets/<id>.yaml. Field names are a proposal; the pydantic model you write in
+# pipeline/core/config is the source of truth, so change both together.
+id: example_dataset                 # ^[a-z][a-z0-9_]*$ ; becomes the folder name in published/
+title: Example dataset
+description: One line on what this measures.
+
+# One parser handles every source by default. A source may name its own `parser:` to override
+# (e.g. a file with a different layout). Resolution: source.parser, else dataset parser.
+parser: example_dataset             # module name under pipeline/parsers/
+
+# A dataset is the union of one or more sources (e.g. xlsx files split by date range).
+# `covers` is authoritative: rows outside it are dropped and counted; overlapping or gapped
+# coverage across sources fails the quality gate.
+sources:
+  - id: y2015_2020
+    url: https://example.invalid/2015-2020.xlsx
+    covers: [2015-01, 2020-12]
+    status: frozen                  # frozen = fetched once, pinned by sha256, never polled
+    sha256: REPLACE_ME
+  - id: y2020_2025
+    url: https://example.invalid/2020-2025.xlsx
+    covers: [2021-01, 2025-12]
+    status: frozen
+    sha256: REPLACE_ME
+    parser: example_dataset_legacy  # OPTIONAL per-source override; omit to use the dataset parser
+    parser_options: {}              # OPTIONAL, passed through to whichever parser runs
+  - id: y2026_now
+    url: https://example.invalid/2026-present.xlsx
+    covers: [2026-01, open]
+    status: live                    # live = polled for changes
+    change_detection: etag          # etag | last_modified | content_hash
+    fetcher: http_file              # http_file | api | scraped_file
+
+cadence: monthly                    # how often the live source(s) update
+
+native_geography: postcode          # state | place | postcode (finest level the source gives you)
+geo_levels: [postcode, place, state]  # levels to publish (rollups via geography/ correspondence)
+period_granularity: month
+
+metrics:
+  - id: installs_total
+    label: Installations
+    unit: installs
+    additive: true
+  - id: installs_per_100_households
+    label: Installations per 100 households
+    unit: per 100 households
+    additive: false
+    derived_from: installs_total
+    denominator: households          # normalise/ step looks this up
+
+suppression:
+  min_count: 5                       # below this, publish null + flag "suppressed"
+
+attribution:
+  text: Source organisation, dataset name.
+  licence: CC-BY-4.0
+  source_url: https://example.invalid/about
+
+views: [chart, map, timelapse, table]   # what this dataset can support
