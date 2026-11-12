@@ -6,9 +6,11 @@ Every stage should be re-runnable on its own from the stage before it.
 
 from typing import Annotated
 
+from energy_pipeline.cli import geography
 import typer
 
 app = typer.Typer(no_args_is_help=True, help="Energy dashboard data pipeline")
+app.add_typer(geography.app, name="geography")
 
 DatasetOpt = Annotated[str | None, typer.Option("--dataset", "-d", help="Limit to one dataset id.")]
 
